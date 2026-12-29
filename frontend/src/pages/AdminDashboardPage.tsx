@@ -771,7 +771,7 @@ export const AdminDashboardPage: React.FC = () => {
                       type="number"
                       required
                       min={1}
-                      step={10}
+                      step="any"
                       placeholder="e.g. 899"
                       value={formData.base_price}
                       onChange={(e) => {
@@ -786,7 +786,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <input
                       type="number"
                       min={0}
-                      step={10}
+                      step="any"
                       placeholder="e.g. 799"
                       value={formData.discount_price}
                       onChange={(e) => {
