@@ -10,7 +10,9 @@ export const Navbar: React.FC = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const location = useLocation();
 
-  const cartCount = useCartStore((state) => state.getTotalCount());
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((count, item) => count + item.quantity, 0)
+  );
   const toggleCart = useCartStore((state) => state.toggleCart);
   const wishlistItems = useWishlistStore((state) => state.items);
   const { user, isAuthenticated, isAdmin, logout } = useAuthStore();

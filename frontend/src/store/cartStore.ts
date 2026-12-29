@@ -108,6 +108,20 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: 'letoile_bakery_cart_v1',
+      partialize: (state) => ({
+        items: state.items,
+        deliveryDetails: state.deliveryDetails,
+        couponCode: state.couponCode,
+        discountAmount: state.discountAmount,
+      }),
     }
   )
 );
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'letoile_bakery_cart_v1') {
+      useCartStore.persist.rehydrate();
+    }
+  });
+}

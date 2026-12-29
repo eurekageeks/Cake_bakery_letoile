@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -129,7 +129,9 @@ async def get_my_orders(
 
     query = select(Order).options(selectinload(Order.items)).order_by(Order.created_at.desc())
 
-    if user_id:
+    if user_id and email:
+        query = query.where(or_(Order.user_id == user_id, Order.customer_email == email.lower()))
+    elif user_id:
         query = query.where(Order.user_id == user_id)
     elif email:
         query = query.where(Order.customer_email == email.lower())

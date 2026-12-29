@@ -1,18 +1,31 @@
+import os
 from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
 
-# Configure async engine with pooling
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    echo=settings.DEBUG,
-    future=True,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
-)
+is_sqlite = settings.DATABASE_URL.startswith("sqlite")
+is_serverless = bool(os.getenv("VERCEL"))
+
+connect_args = {}
+if not is_sqlite and settings.DATABASE_SSL:
+    connect_args["ssl"] = "require"
+
+engine_kwargs = {
+    "echo": settings.DEBUG,
+    "future": True,
+    "connect_args": connect_args,
+}
+
+if is_sqlite or is_serverless:
+    engine_kwargs["poolclass"] = NullPool
+else:
+    engine_kwargs.update({"pool_pre_ping": True, "pool_size": 10, "max_overflow": 20})
+
+# Configure async engine
+engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCartStore } from '../store/cartStore';
 import { useAuthStore } from '../store/authStore';
 import { orderService } from '../services/order.service';
@@ -21,6 +22,7 @@ import { Button } from '../components/ui/Button';
 
 export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { user } = useAuthStore();
   const { items, getSubtotal, getEstimatedTax, getDeliveryFee, getGrandTotal, clearCart } = useCartStore();
 
@@ -123,6 +125,11 @@ export const CheckoutPage: React.FC = () => {
       const result = await orderService.createOrder(orderPayload);
       setPlacedOrder(result);
       clearCart();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['my-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['admin-analytics'] }),
+        queryClient.invalidateQueries({ queryKey: ['admin-orders'] }),
+      ]);
       setStep('success');
     } catch (err: any) {
       setErrorMessage(err.message || 'Failed to place order. Please try again.');
