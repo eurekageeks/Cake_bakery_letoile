@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -38,7 +38,7 @@ export const App: React.FC = () => {
     <GoogleOAuthProvider clientId={googleClientId}>
       <QueryClientProvider client={queryClient}>
         <HelmetProvider>
-          <BrowserRouter>
+          <HashRouter>
             <div className="min-h-screen flex flex-col bg-cream-100 selection:bg-blush-300 selection:text-chocolate-950 font-sans">
               <AnnouncementBar />
               <Navbar />
@@ -64,7 +64,7 @@ export const App: React.FC = () => {
               <Footer />
               <CartDrawer />
             </div>
-          </BrowserRouter>
+          </HashRouter>
         </HelmetProvider>
       </QueryClientProvider>
     </GoogleOAuthProvider>
