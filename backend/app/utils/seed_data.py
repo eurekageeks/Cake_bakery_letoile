@@ -75,7 +75,7 @@ CAKES_DATA = [
         "eggless_available": True,
         "sugar_free_available": False,
         "preparation_time_hours": 4,
-        "image_url": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop",
+        "image_url": "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&auto=format&fit=crop",
     },
     {
         "name": "Wild Blueberry Burnt Basque Cheesecake",

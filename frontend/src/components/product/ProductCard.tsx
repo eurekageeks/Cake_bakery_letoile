@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Heart, Plus, Sparkles } from 'lucide-react';
 import type { Product } from '../../types/product';
@@ -6,11 +6,19 @@ import { Badge } from '../ui/Badge';
 import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 
+const FALLBACK_CAKE_IMAGE =
+  'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop';
+
 interface ProductCardProps {
   product: Product;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const [imgSrc, setImgSrc] = useState(product.image_url || FALLBACK_CAKE_IMAGE);
+
+  useEffect(() => {
+    setImgSrc(product.image_url || FALLBACK_CAKE_IMAGE);
+  }, [product.image_url]);
   const addItem = useCartStore((state) => state.addItem);
   const toggleCart = useCartStore((state) => state.toggleCart);
   const { toggleWishlist, isInWishlist } = useWishlistStore();
@@ -80,15 +88,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </button>
 
       {/* Image Container with Zoom */}
-      <Link to={`/products/${product.slug}`} className="block relative aspect-square overflow-hidden bg-cream-200/50">
+      <Link to={`/products/${product.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-cream-200/60">
         <img
-          src={product.image_url}
+          src={imgSrc}
           alt={product.name}
           loading="lazy"
+          onError={() => {
+            if (imgSrc !== FALLBACK_CAKE_IMAGE) {
+              setImgSrc(FALLBACK_CAKE_IMAGE);
+            }
+          }}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
         />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none" />
         {product.customizable && (
-          <div className="absolute bottom-2 left-2 bg-chocolate-900/80 backdrop-blur-sm text-gold-300 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+          <div className="absolute bottom-2.5 left-2.5 bg-chocolate-900/85 backdrop-blur-sm text-gold-300 text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
             <Sparkles className="w-2.5 h-2.5" />
             <span>Custom Message Available</span>
           </div>

@@ -66,7 +66,7 @@ export const sampleBestSellers: Product[] = [
     eggless_available: true,
     sugar_free_available: false,
     preparation_time_hours: 4,
-    image_url: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop',
+    image_url: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 'cake-4',

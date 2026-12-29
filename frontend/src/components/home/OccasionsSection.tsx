@@ -13,7 +13,7 @@ const occasions = [
   {
     name: 'Anniversaries',
     tagline: 'Romantic red velvets & florals',
-    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&auto=format&fit=crop',
     query: 'Anniversary',
     color: 'from-rose-950/70',
   },

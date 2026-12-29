@@ -208,10 +208,31 @@ export const ProductsPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between text-xs text-chocolate-600 px-1">
+              <span>
+                Showing <span className="font-bold text-chocolate-950">{products.length}</span> handcrafted{' '}
+                {products.length === 1 ? 'creation' : 'creations'}
+              </span>
+              {(selectedCategory !== 'All' || selectedOccasion !== 'All' || egglessOnly || search) && (
+                <button
+                  onClick={() => {
+                    setSelectedCategory('All');
+                    setSelectedOccasion('All');
+                    setEgglessOnly(false);
+                    setSearch('');
+                  }}
+                  className="font-semibold text-gold-700 hover:text-chocolate-950 underline underline-offset-2"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
           </div>
         )}
 
