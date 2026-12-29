@@ -257,9 +257,9 @@ async def seed_database(db: AsyncSession) -> None:
     # 1. Seed Users
     result = await db.execute(select(User).limit(1))
     if not result.scalars().first():
-        # Admin User
+        # Admin User (deterministic ID so JWTs remain valid across serverless cold starts)
         admin_user = User(
-            id=str(uuid.uuid4()),
+            id=str(uuid.uuid5(uuid.NAMESPACE_DNS, "admin@letoile.com")),
             email="admin@letoile.com",
             hashed_password=get_password_hash("admin123"),
             full_name="Chef Jean-Luc (Head Pastry Master)",
@@ -269,9 +269,9 @@ async def seed_database(db: AsyncSession) -> None:
             is_verified=True,
             is_approved=True,
         )
-        # Customer User
+        # Customer User (deterministic ID)
         customer_user = User(
-            id=str(uuid.uuid4()),
+            id=str(uuid.uuid5(uuid.NAMESPACE_DNS, "customer@letoile.com")),
             email="customer@letoile.com",
             hashed_password=get_password_hash("customer123"),
             full_name="Aarav Sharma",
