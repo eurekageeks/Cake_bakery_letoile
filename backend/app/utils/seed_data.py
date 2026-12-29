@@ -227,7 +227,102 @@ CAKES_DATA = [
         "eggless_available": True,
         "sugar_free_available": True,
         "preparation_time_hours": 4,
-        "image_url": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop",
+        "image_url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+        "name": "Sugar-Free Almond Berry Sponge Cake",
+        "slug": "sugar-free-almond-berry-sponge-cake",
+        "short_description": "Light almond-flour sponge layered with fresh strawberries and zero-sugar whipped mascarpone.",
+        "description": "Guilt-free indulgence crafted with California almond meal, fresh seasonal berries, and natural stevia-monk fruit blend.",
+        "base_price": 1149,
+        "discount_price": 949,
+        "category_name": "Sugar-Free Cakes",
+        "occasion": "Anniversary",
+        "rating": 4.9,
+        "review_count": 118,
+        "featured": False,
+        "best_seller": False,
+        "customizable": True,
+        "eggless_available": True,
+        "sugar_free_available": True,
+        "preparation_time_hours": 4,
+        "image_url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+        "name": "Stevia Vanilla Bean & Pistachio Cake",
+        "slug": "stevia-vanilla-bean-pistachio-cake",
+        "short_description": "Madagascar vanilla sponge studded with roasted Iranian pistachios and sugar-free cream.",
+        "description": "Delicate, nutty, and naturally sweetened for diabetic-friendly celebrations without compromising patisserie texture.",
+        "base_price": 1199,
+        "discount_price": 999,
+        "category_name": "Sugar-Free Cakes",
+        "occasion": "Birthday",
+        "rating": 4.7,
+        "review_count": 86,
+        "featured": False,
+        "best_seller": False,
+        "customizable": True,
+        "eggless_available": True,
+        "sugar_free_available": True,
+        "preparation_time_hours": 4,
+        "image_url": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+        "name": "100% Eggless Belgian Choco-Fudge Cake",
+        "slug": "eggless-belgian-choco-fudge-cake",
+        "short_description": "Ultra-moist 100% vegetarian dark chocolate fudge cake layered with silky Callebaut ganache.",
+        "description": "Baked completely egg-free with organic yogurt and Belgian dark cocoa for an impossibly rich, melt-in-mouth crumb.",
+        "base_price": 999,
+        "discount_price": 849,
+        "category_name": "Eggless Cakes",
+        "occasion": "Birthday",
+        "rating": 4.9,
+        "review_count": 265,
+        "featured": True,
+        "best_seller": True,
+        "customizable": True,
+        "eggless_available": True,
+        "sugar_free_available": False,
+        "preparation_time_hours": 3,
+        "image_url": "https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+        "name": "Eggless Rasmalai Pistachio Tres Leches Cake",
+        "slug": "eggless-rasmalai-pistachio-cake",
+        "short_description": "Saffron cardamom sponge soaked in sweet rasmalai milk with pistachio cream frosting.",
+        "description": "A beloved Indo-French fusion bake. Soft eggless sponge infused with saffron milk, topped with rose petals and crushed pistachios.",
+        "base_price": 1099,
+        "discount_price": 899,
+        "category_name": "Eggless Cakes",
+        "occasion": "Festivals",
+        "rating": 4.9,
+        "review_count": 310,
+        "featured": True,
+        "best_seller": True,
+        "customizable": True,
+        "eggless_available": True,
+        "sugar_free_available": False,
+        "preparation_time_hours": 4,
+        "image_url": "https://images.unsplash.com/photo-1562440499-64c9a111f713?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+        "name": "Eggless Fresh Mango & Mascarpone Cream Cake",
+        "slug": "eggless-fresh-mango-mascarpone-cake",
+        "short_description": "Fluffy eggless vanilla sponge layered with Alphonso mango compote and whipped mascarpone.",
+        "description": "Bright, fruity, and 100% egg-free. Crafted with real Alphonso mango puree and light dairy cream.",
+        "base_price": 949,
+        "discount_price": 799,
+        "category_name": "Eggless Cakes",
+        "occasion": "Party",
+        "rating": 4.8,
+        "review_count": 142,
+        "featured": False,
+        "best_seller": False,
+        "customizable": True,
+        "eggless_available": True,
+        "sugar_free_available": False,
+        "preparation_time_hours": 3,
+        "image_url": "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&auto=format&fit=crop",
     },
     {
         "name": "Vintage 2-Tier Lambeth Ruffle Wedding Cake",
@@ -388,3 +483,59 @@ async def seed_database(db: AsyncSession) -> None:
         db.add(item1)
 
         await db.commit()
+    else:
+        # Ensure new seeded cakes (e.g. Eggless / Sugar-Free) exist and replace any legacy broken/cat image URLs
+        existing_res = await db.execute(select(Product))
+        existing_by_slug = {p.slug: p for p in existing_res.scalars().all()}
+        changed = False
+        for cake in CAKES_DATA:
+            existing_prod = existing_by_slug.get(cake["slug"])
+            if existing_prod:
+                if existing_prod.image_url in (
+                    "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop",
+                ):
+                    existing_prod.image_url = cake["image_url"]
+                    changed = True
+            else:
+                prod = Product(
+                    id=str(uuid.uuid4()),
+                    name=cake["name"],
+                    slug=cake["slug"],
+                    short_description=cake["short_description"],
+                    description=cake["description"],
+                    base_price=float(cake["base_price"]),
+                    discount_price=float(cake["discount_price"]) if cake.get("discount_price") else None,
+                    category_name=cake["category_name"],
+                    occasion=cake.get("occasion", "Birthday"),
+                    rating=float(cake["rating"]),
+                    review_count=int(cake["review_count"]),
+                    featured=bool(cake.get("featured", False)),
+                    best_seller=bool(cake.get("best_seller", False)),
+                    customizable=bool(cake.get("customizable", True)),
+                    eggless_available=bool(cake.get("eggless_available", True)),
+                    sugar_free_available=bool(cake.get("sugar_free_available", False)),
+                    preparation_time_hours=int(cake.get("preparation_time_hours", 3)),
+                    image_url=cake["image_url"],
+                    is_active=True,
+                )
+                db.add(prod)
+                await db.flush()
+                for weight, mult in [("0.5 KG", 0.7), ("1.0 KG", 1.0), ("1.5 KG", 1.45), ("2.0 KG", 1.9)]:
+                    db.add(
+                        ProductVariant(
+                            id=str(uuid.uuid4()),
+                            product_id=prod.id,
+                            flavour="Belgian Chocolate",
+                            weight=weight,
+                            eggless=True,
+                            price=round(prod.base_price * mult),
+                            discount_price=round(prod.discount_price * mult) if prod.discount_price else None,
+                            sku=f"{prod.slug[:12]}-{weight.replace(' ', '')}".upper(),
+                            stock=40,
+                            is_active=True,
+                        )
+                    )
+                changed = True
+        if changed:
+            await db.commit()

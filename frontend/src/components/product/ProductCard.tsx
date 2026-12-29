@@ -54,7 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       : null;
 
   return (
-    <div className="group relative bg-cream-50 rounded-3xl border border-cream-200/90 shadow-soft hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full overflow-hidden">
+    <div className="group relative bg-cream-50 rounded-3xl border border-cream-200/90 shadow-soft hover:scale-[1.02] hover:-translate-y-1.5 hover:border-gold-500 hover:ring-2 hover:ring-gold-400/40 hover:shadow-gold transition-all duration-300 ease-out flex flex-col h-full overflow-hidden">
       {/* Top Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5 items-start">
         {product.best_seller && (
@@ -98,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               setImgSrc(FALLBACK_CAKE_IMAGE);
             }
           }}
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+          className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
         />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none" />
         {product.customizable && (
@@ -125,7 +125,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           {/* Title */}
           <Link to={`/products/${product.slug}`}>
-            <h3 className="font-serif text-base sm:text-lg font-bold text-chocolate-900 line-clamp-1 group-hover:text-chocolate-700 transition-colors">
+            <h3 className="font-serif text-base sm:text-lg font-bold text-chocolate-900 line-clamp-1 group-hover:text-gold-700 transition-colors">
               {product.name}
             </h3>
           </Link>
@@ -154,7 +154,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           <button
             onClick={handleQuickAdd}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream-200 hover:bg-chocolate-900 hover:text-cream-50 text-chocolate-900 text-xs font-semibold transition-all duration-200 shadow-sm active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-200/90 hover:bg-chocolate-900 hover:text-gold-300 text-chocolate-900 text-xs font-semibold transition-all duration-200 shadow-sm active:scale-95 border border-transparent hover:border-gold-500/50"
             title="Quick Add to Cart"
           >
             <Plus className="w-3.5 h-3.5" />
