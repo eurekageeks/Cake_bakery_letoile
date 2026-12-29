@@ -28,9 +28,13 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiResponse>) => {
-    if (error.response?.status === 401) {
+    const requestUrl = error.config?.url || '';
+    if (error.response?.status === 401 && !requestUrl.includes('/auth/login')) {
       // Auto logout / token expiration handler
       localStorage.removeItem('bakery_access_token');
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('auth:unauthorized'));
+      }
     }
     const errorMessage =
       error.response?.data?.message || error.message || 'An unexpected error occurred. Please try again.';
